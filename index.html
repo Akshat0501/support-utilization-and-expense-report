@@ -98,10 +98,10 @@
     </section>
 
     <nav class="tabbar" aria-label="Dashboard sections">
-      <button class="nav-tab active" data-tab="overview">Overview</button>
+      <button class="nav-tab" data-tab="overview">Overview</button>
       <button class="nav-tab" data-tab="coordinators">Coordinators</button>
-      <button class="nav-tab" data-tab="support">Support / Individual</button>
-      <button class="nav-tab" data-tab="clients">Projects</button>
+      <button class="nav-tab active" data-tab="support">Support / Individual</button>
+      <button class="nav-tab" data-tab="clients">Clients</button>
       <button class="nav-tab" data-tab="consultants">Consultants</button>
       <button class="nav-tab" data-tab="dq">Data Quality</button>
       <button class="nav-tab" data-tab="master">Master Data</button>
@@ -136,7 +136,7 @@
         </article>
       </section>
 
-      <section id="tab-overview" class="tab-content">
+      <section id="tab-overview" class="tab-content is-hidden">
         <div class="summary-strip">
           <div><span>Loaded file</span><strong id="summary-file">—</strong></div>
           <div><span>Parsed records</span><strong id="summary-records">0</strong></div>
@@ -156,7 +156,7 @@
 
         <div class="grid-2">
           <article class="dashboard-card">
-            <div class="card-header"><div><h3>Top Projects by Payout</h3><p>Highest individual project payout</p></div></div>
+            <div class="card-header"><div><h3>Top Clients by Payout</h3><p>Highest resource spend by client</p></div></div>
             <div class="chart-container"><canvas id="chart-client-payout"></canvas></div>
           </article>
           <article class="dashboard-card">
@@ -178,7 +178,7 @@
         </article>
       </section>
 
-      <section id="tab-support" class="tab-content is-hidden">
+      <section id="tab-support" class="tab-content">
         <div class="grid-2">
           <article class="dashboard-card">
             <div class="card-header"><div><h3>Support / Individual Payout</h3><p>Support total payout across all projects</p></div></div>
@@ -194,11 +194,11 @@
       <section id="tab-clients" class="tab-content is-hidden">
         <div class="grid-2">
           <article class="dashboard-card">
-            <div class="card-header"><div><h3>Project Payout Ranking</h3><p>Individual project payouts, ranked highest first</p></div></div>
+            <div class="card-header"><div><h3>Client Payout Ranking</h3><p>Top clients by resource spend</p></div></div>
             <div class="chart-container"><canvas id="chart-clients-detail"></canvas></div>
           </article>
           <article class="dashboard-card">
-            <div class="card-header"><div><h3>Project Payouts</h3><p>One row per project identity; payments for the same project are combined</p></div></div>
+            <div class="card-header"><div><h3>Client Portfolio</h3><p>Projects, consultants and total payout by client</p></div></div>
             <div id="table-clients" class="table-container"></div>
           </article>
         </div>
