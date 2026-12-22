@@ -89,6 +89,10 @@
     return cleanText(value).toLowerCase();
   }
 
+  function normalizeClientName(value) {
+    return cleanText(value).replace(/[.,;:]+$/g, '');
+  }
+
   function parseAmount(value) {
     if (value === null || value === undefined || value === '') return null;
     const cleaned = String(value).replace(/,/g, '').replace(/[^0-9.-]/g, '');
@@ -484,9 +488,11 @@
   function aggregate(projects, keyField) {
     const map = new Map();
     projects.forEach(p => {
-      const key = p[keyField] || 'Unassigned';
+      const rawName = p[keyField] || 'Unassigned';
+      const name = keyField === 'client' ? normalizeClientName(rawName) : rawName;
+      const key = keyField === 'client' ? normalizeKeyText(name) : name;
       if (!map.has(key)) {
-        map.set(key, { name: key, projects: 0, payout: 0, rates: 0, clients: new Set(), consultants: new Set(), supports: new Set(), coordinators: new Set() });
+        map.set(key, { name, projects: 0, payout: 0, rates: 0, clients: new Set(), consultants: new Set(), supports: new Set(), coordinators: new Set() });
       }
       const item = map.get(key);
       item.projects++;
