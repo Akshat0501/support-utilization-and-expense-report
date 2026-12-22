@@ -563,12 +563,19 @@
       </table>`;
   }
 
-  function renderClientTable() {
-    const rows = aggregate(state.filtered, 'client');
+  function projectChartLabel(project) {
+    return [
+      `${project.client} — ${project.consultant}`,
+      `${project.coordinator} / ${project.support}`
+    ];
+  }
+
+  function renderProjectTable() {
+    const projects = [...state.filtered].sort((a, b) => b.rate - a.rate);
     $('table-clients').innerHTML = `
       <table class="data-table">
-        <thead><tr><th>Client</th><th class="num">Projects</th><th class="num">Consultants</th><th class="num">Coordinators</th><th class="num">Total Payout</th><th class="num">Avg Payout</th></tr></thead>
-        <tbody>${rows.map(x => `<tr><td><strong>${esc(x.name)}</strong></td><td class="num">${x.projects}</td><td class="num">${x.consultants.size}</td><td class="num">${x.coordinators.size}</td><td class="num money">${formatINR(x.payout)}</td><td class="num">${x.rates ? formatINR(x.payout / x.rates) : '—'}</td></tr>`).join('') || '<tr><td colspan="6" class="empty-cell">No matching records</td></tr>'}</tbody>
+        <thead><tr><th>Client</th><th>Consultant</th><th>Coordinator</th><th>Support / Individual</th><th class="num">Payments</th><th class="num">Project Payout</th></tr></thead>
+        <tbody>${projects.map(project => `<tr><td><strong>${esc(project.client)}</strong></td><td>${esc(project.consultant)}</td><td>${esc(project.coordinator)}</td><td>${esc(project.support)}</td><td class="num">${project.paymentCount}</td><td class="num money">${formatINR(project.rate)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty-cell">No matching records</td></tr>'}</tbody>
       </table>`;
   }
 
@@ -649,10 +656,10 @@
       options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
     });
 
-    const clients = aggregate(state.filtered, 'client').slice(0, 10);
+    const projects = [...state.filtered].sort((a, b) => b.rate - a.rate).slice(0, 10);
     renderChart('chart-client-payout', {
       type: 'bar',
-      data: { labels: clients.map(x => x.name), datasets: [{ data: clients.map(x => x.payout), backgroundColor: chartColors(clients.length), borderRadius: 6 }] },
+      data: { labels: projects.map(projectChartLabel), datasets: [{ data: projects.map(project => project.rate), backgroundColor: chartColors(projects.length), borderRadius: 6 }] },
       options: barOptions(true)
     });
 
@@ -672,10 +679,10 @@
       options: barOptions(true)
     });
 
-    const clients = aggregate(state.filtered, 'client').slice(0, 15);
+    const projects = [...state.filtered].sort((a, b) => b.rate - a.rate).slice(0, 15);
     renderChart('chart-clients-detail', {
       type: 'bar',
-      data: { labels: clients.map(x => x.name), datasets: [{ data: clients.map(x => x.payout), backgroundColor: chartColors(clients.length), borderRadius: 6 }] },
+      data: { labels: projects.map(projectChartLabel), datasets: [{ data: projects.map(project => project.rate), backgroundColor: chartColors(projects.length), borderRadius: 6 }] },
       options: barOptions(true)
     });
   }
@@ -685,7 +692,7 @@
     renderCoordinatorTable('table-overview-coordinators');
     renderCoordinatorTable('table-coordinators');
     renderSupportTable();
-    renderClientTable();
+    renderProjectTable();
     renderConsultantTable();
     renderMasterTable();
     renderDataQuality();
