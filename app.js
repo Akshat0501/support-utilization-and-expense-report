@@ -9,6 +9,7 @@
   // Coordinator Name, Support Name, Client, Consultant Name, Rate.
   // ------------------------------------------------------------------
   const MONTH_FILES = [
+    { label: 'November', file: 'Data/Nov.csv' },
     { label: 'October', file: 'Data/Oct.csv' },
     { label: 'September', file: 'Data/Sep.csv' },
     { label: 'August', file: 'Data/August.csv' },
