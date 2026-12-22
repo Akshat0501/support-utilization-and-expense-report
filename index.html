@@ -98,9 +98,9 @@
     </section>
 
     <nav class="tabbar" aria-label="Dashboard sections">
-      <button class="nav-tab" data-tab="overview">Overview</button>
+      <button class="nav-tab active" data-tab="overview">Overview</button>
       <button class="nav-tab" data-tab="coordinators">Coordinators</button>
-      <button class="nav-tab active" data-tab="support">Support / Individual</button>
+      <button class="nav-tab" data-tab="support">Support / Individual</button>
       <button class="nav-tab" data-tab="clients">Clients</button>
       <button class="nav-tab" data-tab="consultants">Consultants</button>
       <button class="nav-tab" data-tab="dq">Data Quality</button>
@@ -136,7 +136,7 @@
         </article>
       </section>
 
-      <section id="tab-overview" class="tab-content is-hidden">
+      <section id="tab-overview" class="tab-content">
         <div class="summary-strip">
           <div><span>Loaded file</span><strong id="summary-file">—</strong></div>
           <div><span>Parsed records</span><strong id="summary-records">0</strong></div>
@@ -178,7 +178,7 @@
         </article>
       </section>
 
-      <section id="tab-support" class="tab-content">
+      <section id="tab-support" class="tab-content is-hidden">
         <div class="grid-2">
           <article class="dashboard-card">
             <div class="card-header"><div><h3>Support / Individual Payout</h3><p>Support total payout across all projects</p></div></div>
